@@ -1,0 +1,100 @@
+/* ---------- Basic setup ---------- */
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --body: #f1f3f6;       /* soft grey panel */
+  --key: #ffffff;
+  --operator: #e8f0fe;
+  --operator-text: #2f6fed;
+  --accent: #2f6fed;
+  --clear: #fdeaea;
+  --clear-text: #d64545;
+  --text: #1f2430;
+  --muted: #7b8392;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- Calculator body ---------- */
+.calculator {
+  width: 100%;
+  max-width: 340px;
+  padding: 20px;
+  background: var(--body);
+  border-radius: 20px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Display ---------- */
+.display {
+  min-height: 90px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: var(--key);
+  border-radius: 14px;
+  text-align: right;
+  overflow: hidden;
+}
+.expression {
+  min-height: 1.4em;
+  font-size: 1rem;
+  color: var(--muted);
+  word-wrap: break-word;
+}
+.result {
+  margin-top: 4px;
+  font-size: 2.2rem;
+  font-weight: 600;
+  word-wrap: break-word;
+}
+
+/* ---------- Buttons: 4 columns ---------- */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  height: 58px;
+  border: none;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--text);
+  font-size: 1.3rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover  { background: #eef0f4; }
+.btn:active { background: #e2e5ea; }
+
+.btn.operator { background: var(--operator); color: var(--operator-text); }
+.btn.operator:hover { background: #d8e5fc; }
+
+.btn.clear { background: var(--clear); color: var(--clear-text); font-size: 1.05rem; }
+.btn.clear:hover { background: #fadada; }
+
+.btn.equals { background: var(--accent); color: #fff; }
+.btn.equals:hover { background: #2559c4; }
+
+.btn.zero { grid-column: span 2; }   /* the 0 key is twice as wide */
+
+.btn:focus-visible { outline: 3px solid #b8d4fb; outline-offset: 2px; }
